@@ -6,14 +6,14 @@ internal sealed class ImplementationsOfISelectActionJsonConverter : global::Syst
     public override bool HandleNull => true;
     public override ImplementationsOfISelectAction Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
+        using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
-        int selected = 0, matches = 0;
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match39(value)) { if (selected == 0) selected = 1; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match40(value)) { if (selected == 0) selected = 2; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match41(value)) { if (selected == 0) selected = 3; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match42(value)) { if (selected == 0) selected = 4; matches++; }
-        if (matches == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
+        int selected = 0;
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match39(value)) selected = 1;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match40(value)) selected = 2;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match41(value)) selected = 3;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match42(value)) selected = 4;
+        if (selected == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
         return selected switch
         {
             1 => ImplementationsOfISelectAction.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(value, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ActionExecute>(options))!),
