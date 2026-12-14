@@ -6,26 +6,26 @@ internal sealed class ImplementationsOfElementJsonConverter : global::System.Tex
     public override bool HandleNull => true;
     public override ImplementationsOfElement Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
+        var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
-        int selected = 0;
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match87(value)) selected = 1;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match88(value)) selected = 2;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match89(value)) selected = 3;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match90(value)) selected = 4;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match91(value)) selected = 5;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match92(value)) selected = 6;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match93(value)) selected = 7;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match94(value)) selected = 8;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match95(value)) selected = 9;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match96(value)) selected = 10;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match97(value)) selected = 11;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match98(value)) selected = 12;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match99(value)) selected = 13;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match100(value)) selected = 14;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match101(value)) selected = 15;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match102(value)) selected = 16;
-        if (selected == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
+        int selected = 0, matches = 0;
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match87(value)) { if (selected == 0) selected = 1; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match88(value)) { if (selected == 0) selected = 2; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match89(value)) { if (selected == 0) selected = 3; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match90(value)) { if (selected == 0) selected = 4; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match91(value)) { if (selected == 0) selected = 5; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match92(value)) { if (selected == 0) selected = 6; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match93(value)) { if (selected == 0) selected = 7; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match94(value)) { if (selected == 0) selected = 8; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match95(value)) { if (selected == 0) selected = 9; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match96(value)) { if (selected == 0) selected = 10; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match97(value)) { if (selected == 0) selected = 11; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match98(value)) { if (selected == 0) selected = 12; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match99(value)) { if (selected == 0) selected = 13; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match100(value)) { if (selected == 0) selected = 14; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match101(value)) { if (selected == 0) selected = 15; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match102(value)) { if (selected == 0) selected = 16; matches++; }
+        if (matches == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
         return selected switch
         {
             1 => ImplementationsOfElement.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(value, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ActionSet>(options))!),

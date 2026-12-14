@@ -6,12 +6,12 @@ internal sealed class ColumnWidthJsonConverter : global::System.Text.Json.Serial
     public override bool HandleNull => true;
     public override ColumnWidth Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
+        var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
-        int selected = 0;
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match47(value)) selected = 1;
-        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match48(value)) selected = 2;
-        if (selected == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
+        int selected = 0, matches = 0;
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match47(value)) { if (selected == 0) selected = 1; matches++; }
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match48(value)) { if (selected == 0) selected = 2; matches++; }
+        if (matches == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
         return selected switch
         {
             1 => ColumnWidth.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(value, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<string>(options))!),
