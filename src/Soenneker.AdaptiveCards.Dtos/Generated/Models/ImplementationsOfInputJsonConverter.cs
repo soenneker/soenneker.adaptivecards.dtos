@@ -6,16 +6,16 @@ internal sealed class ImplementationsOfInputJsonConverter : global::System.Text.
     public override bool HandleNull => true;
     public override ImplementationsOfInput Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
+        using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
-        int selected = 0, matches = 0;
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match103(value)) { if (selected == 0) selected = 1; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match104(value)) { if (selected == 0) selected = 2; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match105(value)) { if (selected == 0) selected = 3; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match106(value)) { if (selected == 0) selected = 4; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match107(value)) { if (selected == 0) selected = 5; matches++; }
-        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match108(value)) { if (selected == 0) selected = 6; matches++; }
-        if (matches == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
+        int selected = 0;
+        if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match103(value)) selected = 1;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match104(value)) selected = 2;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match105(value)) selected = 3;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match106(value)) selected = 4;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match107(value)) selected = 5;
+        else if (global::Soenneker.AdaptiveCards.Dtos.UnionMatchers.Match108(value)) selected = 6;
+        if (selected == 0) throw new global::System.Text.Json.JsonException("Value does not match the schema union.");
         return selected switch
         {
             1 => ImplementationsOfInput.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(value, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.InputChoiceSet>(options))!),
