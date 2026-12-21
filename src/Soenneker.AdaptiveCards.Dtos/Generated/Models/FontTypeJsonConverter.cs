@@ -6,6 +6,8 @@ internal sealed class FontTypeJsonConverter : global::System.Text.Json.Serializa
     public override bool HandleNull => true;
     public override FontType Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
+        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("default"u8) || reader.ValueTextEquals("monospace"u8)))
+            return FontType.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.FontTypeVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

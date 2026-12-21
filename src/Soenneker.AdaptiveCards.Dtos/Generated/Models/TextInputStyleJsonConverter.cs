@@ -6,6 +6,8 @@ internal sealed class TextInputStyleJsonConverter : global::System.Text.Json.Ser
     public override bool HandleNull => true;
     public override TextInputStyle Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
+        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("text"u8) || reader.ValueTextEquals("tel"u8) || reader.ValueTextEquals("url"u8) || reader.ValueTextEquals("email"u8) || reader.ValueTextEquals("password"u8)))
+            return TextInputStyle.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.TextInputStyleVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

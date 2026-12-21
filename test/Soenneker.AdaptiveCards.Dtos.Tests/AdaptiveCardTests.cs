@@ -9,6 +9,15 @@ namespace Soenneker.AdaptiveCards.Dtos.Tests;
 public sealed class AdaptiveCardTests
 {
     [Test]
+    public void Escaped_strings_select_the_expected_union_variant()
+    {
+        Colors color = JsonSerializer.Deserialize<Colors>("\"\\u0061ccent\"", SchemaJsonContext.Default.Options)!;
+        TextRun text = JsonSerializer.Deserialize<TextRun>("\"hello\\nworld\"", SchemaJsonContext.Default.Options)!;
+        if (color.AsVariant1() != ColorsVariant1.Accent || text.AsVariant1() != "hello\nworld")
+            throw new Exception("The union converter did not decode the escaped string.");
+    }
+
+    [Test]
     public void ModelsSerializeWithoutCustomOptions()
     {
         var card = new AdaptiveCard

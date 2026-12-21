@@ -6,6 +6,8 @@ internal sealed class BlockElementHeightJsonConverter : global::System.Text.Json
     public override bool HandleNull => true;
     public override BlockElementHeight Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
+        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("auto"u8) || reader.ValueTextEquals("stretch"u8)))
+            return BlockElementHeight.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.BlockElementHeightVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;
