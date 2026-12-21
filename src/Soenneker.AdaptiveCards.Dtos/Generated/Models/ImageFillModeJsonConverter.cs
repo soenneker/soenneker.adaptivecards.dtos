@@ -6,8 +6,6 @@ internal sealed class ImageFillModeJsonConverter : global::System.Text.Json.Seri
     public override bool HandleNull => true;
     public override ImageFillMode Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("cover"u8) || reader.ValueTextEquals("repeatHorizontally"u8) || reader.ValueTextEquals("repeatVertically"u8) || reader.ValueTextEquals("repeat"u8)))
-            return ImageFillMode.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ImageFillModeVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

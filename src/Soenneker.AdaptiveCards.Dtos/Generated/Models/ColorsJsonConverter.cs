@@ -6,8 +6,6 @@ internal sealed class ColorsJsonConverter : global::System.Text.Json.Serializati
     public override bool HandleNull => true;
     public override Colors Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("default"u8) || reader.ValueTextEquals("dark"u8) || reader.ValueTextEquals("light"u8) || reader.ValueTextEquals("accent"u8) || reader.ValueTextEquals("good"u8) || reader.ValueTextEquals("warning"u8) || reader.ValueTextEquals("attention"u8)))
-            return Colors.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ColorsVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

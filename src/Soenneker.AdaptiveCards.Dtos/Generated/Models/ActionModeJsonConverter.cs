@@ -6,8 +6,6 @@ internal sealed class ActionModeJsonConverter : global::System.Text.Json.Seriali
     public override bool HandleNull => true;
     public override ActionMode Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("primary"u8) || reader.ValueTextEquals("secondary"u8)))
-            return ActionMode.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ActionModeVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

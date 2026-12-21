@@ -6,8 +6,6 @@ internal sealed class ChoiceInputStyleJsonConverter : global::System.Text.Json.S
     public override bool HandleNull => true;
     public override ChoiceInputStyle Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("compact"u8) || reader.ValueTextEquals("expanded"u8) || reader.ValueTextEquals("filtered"u8)))
-            return ChoiceInputStyle.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ChoiceInputStyleVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

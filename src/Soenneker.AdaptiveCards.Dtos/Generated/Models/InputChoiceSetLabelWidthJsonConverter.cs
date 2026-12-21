@@ -6,8 +6,6 @@ internal sealed class InputChoiceSetLabelWidthJsonConverter : global::System.Tex
     public override bool HandleNull => true;
     public override InputChoiceSetLabelWidth Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
-        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String)
-            return InputChoiceSetLabelWidth.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<string>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;
