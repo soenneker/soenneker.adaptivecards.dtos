@@ -6,6 +6,8 @@ internal sealed class ActionSubmitDataJsonConverter : global::System.Text.Json.S
     public override bool HandleNull => true;
     public override ActionSubmitData Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
+        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String)
+            return ActionSubmitData.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<string>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;

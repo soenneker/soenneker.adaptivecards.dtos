@@ -6,6 +6,8 @@ internal sealed class ContainerStyleJsonConverter : global::System.Text.Json.Ser
     public override bool HandleNull => true;
     public override ContainerStyle Read(ref global::System.Text.Json.Utf8JsonReader reader, global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
     {
+        if (reader.TokenType == global::System.Text.Json.JsonTokenType.String && (reader.ValueTextEquals("default"u8) || reader.ValueTextEquals("emphasis"u8) || reader.ValueTextEquals("good"u8) || reader.ValueTextEquals("attention"u8) || reader.ValueTextEquals("warning"u8) || reader.ValueTextEquals("accent"u8)))
+            return ContainerStyle.FromVariant1(global::System.Text.Json.JsonSerializer.Deserialize(ref reader, global::Soenneker.AdaptiveCards.Dtos.JsonTypes.Get<global::Soenneker.AdaptiveCards.Dtos.Models.ContainerStyleVariant1>(options))!);
         using var document = global::System.Text.Json.JsonDocument.ParseValue(ref reader);
         var value = document.RootElement;
         int selected = 0;
